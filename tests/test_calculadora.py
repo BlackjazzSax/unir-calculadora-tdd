@@ -202,3 +202,98 @@ def test_multiplicacion_conmutativa():
 
     # Assert
     assert resultado_ab == resultado_ba
+
+
+def test_division_positivos():
+    # Arrange
+    a, b = 15, 3
+
+    # Act
+    resultado = calculadora.dividir(a, b)
+
+    # Assert
+    assert resultado == 5
+
+
+def test_division_negativos():
+    # Arrange
+    a, b = -15, -3
+
+    # Act
+    resultado = calculadora.dividir(a, b)
+
+    # Assert
+    assert resultado == 5
+
+
+def test_division_signos_diferentes():
+    # Arrange
+    a, b = -15, 3
+
+    # Act
+    resultado = calculadora.dividir(a, b)
+
+    # Assert
+    assert resultado == -5
+
+
+def test_division_decimales():
+    # Arrange
+    a, b = 7.5, 2.5
+
+    # Act
+    resultado = calculadora.dividir(a, b)
+
+    # Assert
+    assert resultado == pytest.approx(3.0)
+
+
+def test_division_real():
+    # Arrange
+    a, b = 5, 2
+
+    # Act
+    resultado = calculadora.dividir(a, b)
+
+    # Assert
+    assert resultado == pytest.approx(2.5)
+
+
+def test_division_elemento_neutro():
+    # Arrange
+    a, b = 7, 1
+
+    # Act
+    resultado = calculadora.dividir(a, b)
+
+    # Assert
+    assert resultado == 7
+
+
+def test_division_numerador_cero():
+    # Arrange
+    a, b = 0, 7
+
+    # Act
+    resultado = calculadora.dividir(a, b)
+
+    # Assert
+    assert resultado == 0
+
+
+def test_division_entre_cero():
+    # Arrange
+    a, b = 7, 0
+
+    # Act & Assert
+    with pytest.raises(ZeroDivisionError):
+        calculadora.dividir(a, b)
+
+
+def test_division_cero_entre_cero():
+    # Arrange
+    a, b = 0, 0
+
+    # Act & Assert
+    with pytest.raises(ZeroDivisionError):
+        calculadora.dividir(a, b)
