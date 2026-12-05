@@ -297,3 +297,47 @@ def test_division_cero_entre_cero():
     # Act & Assert
     with pytest.raises(ZeroDivisionError):
         calculadora.dividir(a, b)
+
+
+@pytest.mark.parametrize(
+    "numero, esperado",
+    [
+        (25, 5),
+        (2, 1.414213562373),
+        (3, 1.732050807569),
+        (0, 0),
+        (1, 1),
+        (2.25, 1.5),
+        (0.04, 0.2),
+        (1000000, 1000),
+        (0.000001, 0.001),
+    ],
+)
+def test_raiz_cuadrada_precision(numero, esperado):
+    # Arrange
+    tolerancia = 0.001
+
+    # Act
+    resultado = calculadora.raiz_cuadrada(numero)
+
+    # Assert
+    assert abs(resultado - esperado) < tolerancia
+
+
+def test_raiz_cuadrada_negativa():
+    # Arrange
+    numero = -4
+
+    # Act & Assert
+    with pytest.raises(ValueError):
+        calculadora.raiz_cuadrada(numero)
+
+
+@pytest.mark.parametrize(
+    "numero",
+    [float("inf"), float("-inf"), float("nan")],
+)
+def test_raiz_cuadrada_no_finita(numero):
+    # Act & Assert
+    with pytest.raises(ValueError):
+        calculadora.raiz_cuadrada(numero)
