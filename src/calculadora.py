@@ -11,3 +11,12 @@ def restar(a: float, b: float) -> float:
 def multiplicar(a: float, b: float) -> float:
     """Devuelve el producto de dos números reales."""
     return a * b
+
+
+def dividir(a: float, b: float) -> float:
+    """Devuelve el cociente real de dos números.
+
+    Raises:
+        ZeroDivisionError: Si el divisor es cero.
+    """
+    return a / b
