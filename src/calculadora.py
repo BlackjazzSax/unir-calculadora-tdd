@@ -58,3 +58,49 @@ def raiz_cuadrada(numero: float) -> float:
         aproximacion = siguiente
 
     raise RuntimeError("El algoritmo no ha convergido.")
+
+
+def exponencial(numero: float) -> float:
+    """Calcula e elevado a un número real mediante Taylor.
+
+    Utiliza reducción del argumento y reutiliza las cuatro
+    operaciones básicas sin bibliotecas matemáticas.
+
+    Raises:
+        ValueError: Si el número no es finito.
+        OverflowError: Si el resultado excede el rango float.
+    """
+    if not float("-inf") < numero < float("inf"):
+        raise ValueError("El exponente debe ser un número real finito.")
+
+    negativo = numero < 0
+    argumento = restar(0.0, numero) if negativo else numero
+
+    reducciones = 0
+
+    while argumento > 0.5:
+        argumento = dividir(argumento, 2.0)
+        reducciones = sumar(reducciones, 1)
+
+    resultado = 1.0
+    termino = 1.0
+
+    for n in range(1, 19):
+        termino = dividir(multiplicar(termino, argumento), n)
+        siguiente = sumar(resultado, termino)
+
+        if restar(siguiente, resultado) == 0:
+            break
+
+        resultado = siguiente
+
+    if negativo:
+        resultado = dividir(1.0, resultado)
+
+    for _ in range(reducciones):
+        resultado = multiplicar(resultado, resultado)
+
+        if resultado == float("inf"):
+            raise OverflowError("El resultado excede el rango numérico.")
+
+    return resultado
