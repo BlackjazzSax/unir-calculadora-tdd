@@ -341,3 +341,45 @@ def test_raiz_cuadrada_no_finita(numero):
     # Act & Assert
     with pytest.raises(ValueError):
         calculadora.raiz_cuadrada(numero)
+
+
+@pytest.mark.parametrize(
+    "numero, esperado",
+    [
+        (0, 1.0),
+        (1, 2.718281828459045),
+        (-1, 0.3678794411714423),
+        (2, 7.389056098930650),
+        (-2, 0.1353352832366127),
+        (0.5, 1.648721270700128),
+        (-0.5, 0.6065306597126334),
+        (5, 148.4131591025766),
+        (-5, 0.006737946999085467),
+        (10, 22026.465794806718),
+        (-10, 0.00004539992976248485),
+        (20, 485165195.4097903),
+        (-20, 0.000000002061153622438558),
+    ],
+)
+def test_exponencial_precision(numero, esperado):
+    # Arrange
+    tolerancia = 0.001
+
+    # Act
+    resultado = calculadora.exponencial(numero)
+
+    # Assert
+    assert abs(resultado - esperado) < tolerancia
+    assert resultado == pytest.approx(
+        esperado, rel=1e-9, abs=0
+    )
+
+
+@pytest.mark.parametrize(
+    "numero",
+    [float("inf"), float("-inf"), float("nan")],
+)
+def test_exponencial_no_finita(numero):
+    # Act & Assert
+    with pytest.raises(ValueError):
+        calculadora.exponencial(numero)
