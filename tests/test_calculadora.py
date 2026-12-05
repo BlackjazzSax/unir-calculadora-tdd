@@ -124,3 +124,81 @@ def test_resta_no_conmutativa():
 
     # Assert
     assert resultado_ab != resultado_ba
+
+
+def test_multiplicacion_positivos():
+    # Arrange
+    a, b = 5, 3
+
+    # Act
+    resultado = calculadora.multiplicar(a, b)
+
+    # Assert
+    assert resultado == 15
+
+
+def test_multiplicacion_negativos():
+    # Arrange
+    a, b = -5, -3
+
+    # Act
+    resultado = calculadora.multiplicar(a, b)
+
+    # Assert
+    assert resultado == 15
+
+
+def test_multiplicacion_signos_diferentes():
+    # Arrange
+    a, b = -5, 3
+
+    # Act
+    resultado = calculadora.multiplicar(a, b)
+
+    # Assert
+    assert resultado == -15
+
+
+def test_multiplicacion_decimales():
+    # Arrange
+    a, b = 2.5, 1.2
+
+    # Act
+    resultado = calculadora.multiplicar(a, b)
+
+    # Assert
+    assert resultado == pytest.approx(3.0)
+
+
+def test_multiplicacion_elemento_neutro():
+    # Arrange
+    a, b = 7, 1
+
+    # Act
+    resultado = calculadora.multiplicar(a, b)
+
+    # Assert
+    assert resultado == 7
+
+
+def test_multiplicacion_por_cero():
+    # Arrange
+    a, b = 7, 0
+
+    # Act
+    resultado = calculadora.multiplicar(a, b)
+
+    # Assert
+    assert resultado == 0
+
+
+def test_multiplicacion_conmutativa():
+    # Arrange
+    a, b = 4, 7
+
+    # Act
+    resultado_ab = calculadora.multiplicar(a, b)
+    resultado_ba = calculadora.multiplicar(b, a)
+
+    # Assert
+    assert resultado_ab == resultado_ba
