@@ -57,3 +57,70 @@ def test_suma_conmutativa():
 
     # Assert
     assert resultado_ab == resultado_ba
+
+
+def test_resta_positivos():
+    # Arrange
+    a, b = 8, 3
+
+    # Act
+    resultado = calculadora.restar(a, b)
+
+    # Assert
+    assert resultado == 5
+
+
+def test_resta_negativos():
+    # Arrange
+    a, b = -8, -3
+
+    # Act
+    resultado = calculadora.restar(a, b)
+
+    # Assert
+    assert resultado == -5
+
+
+def test_resta_decimales():
+    # Arrange
+    a, b = 5.5, 2.3
+
+    # Act
+    resultado = calculadora.restar(a, b)
+
+    # Assert
+    assert resultado == pytest.approx(3.2)
+
+
+def test_resta_elemento_neutro():
+    # Arrange
+    a, b = 7, 0
+
+    # Act
+    resultado = calculadora.restar(a, b)
+
+    # Assert
+    assert resultado == 7
+
+
+def test_resta_resultado_negativo():
+    # Arrange
+    a, b = 3, 8
+
+    # Act
+    resultado = calculadora.restar(a, b)
+
+    # Assert
+    assert resultado == -5
+
+
+def test_resta_no_conmutativa():
+    # Arrange
+    a, b = 8, 3
+
+    # Act
+    resultado_ab = calculadora.restar(a, b)
+    resultado_ba = calculadora.restar(b, a)
+
+    # Assert
+    assert resultado_ab != resultado_ba
